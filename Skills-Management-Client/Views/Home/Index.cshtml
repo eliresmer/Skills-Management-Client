@@ -1,5 +1,45 @@
 ﻿@{
-    ViewBag.Title = "Home Page";
+	ViewBag.Title = "Home Page";
 }
 
-<p>@ViewBag.json</p>
+<p>welcome!</p>
+
+<table class="table">
+	<thead>
+		<tr>
+			<th>Skill</th>
+			<th>Description</th>
+			<th>Keywords</th>
+			<th>User</th>
+		</tr>
+	</thead>
+	<tbody id="skill-table"> </tbody>
+</table>
+
+<script>
+"use strict";
+
+const skillTable = document.querySelector('#skill-table');
+
+async function loadSkills() {
+	const server = 'https://localhost:44325/api/skillsapi';
+	const response = await fetch(server);
+	const skills = await response.json();
+	skillTable.replaceChildren(...skills.map(renderSkill));
+}
+
+function renderSkill(skill) {
+	const row = document.createElement('tr');
+	var cell1 = row.insertCell(0);
+	cell1.innerHTML = skill.SkillName; 
+	var cell2 = row.insertCell(1);
+	cell2.innerHTML = skill.Description; 
+	var cell3 = row.insertCell(2);
+	cell3.innerHTML = skill.Keywords.join(", "); 
+	var cell4 = row.insertCell(3);
+	cell4.innerHTML = skill.UserName; 
+	return row;
+}
+
+loadSkills();
+</script>

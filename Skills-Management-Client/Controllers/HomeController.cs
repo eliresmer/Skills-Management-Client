@@ -3,10 +3,9 @@ using System.Web.Mvc;
 
 namespace Skills_Management_Client.Controllers {
 	public class HomeController : Controller {
-		async public Task<ActionResult> Index() {
-			string json = await API.getSkills();
-			ViewBag.json = json;
-			return View(json);
+		 public ActionResult Index() {
+		
+			return View();
 		}
 
 		public ActionResult About() {
