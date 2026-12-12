@@ -4,6 +4,9 @@
 
 <p>welcome!</p>
 
+<label>
+	<input type="text" id="searchbox" onkeyup="getSkillsByKey(event)" placeholder="Keyword" />
+</label>
 <table class="table">
 	<thead>
 		<tr>
@@ -17,29 +20,47 @@
 </table>
 
 <script>
-"use strict";
+	"use strict";
 
-const skillTable = document.querySelector('#skill-table');
+	const skillTable = document.querySelector('#skill-table');
+	const searchbox = document.querySelector("#searchbox");
 
-async function loadSkills() {
-	const server = 'https://localhost:44325/api/skillsapi';
-	const response = await fetch(server);
-	const skills = await response.json();
-	skillTable.replaceChildren(...skills.map(renderSkill));
-}
+	searchbox.addEventListener("change", async (event) => {
+		await getSkillsByKey(event)
+	});
 
-function renderSkill(skill) {
-	const row = document.createElement('tr');
-	var cell1 = row.insertCell(0);
-	cell1.innerHTML = skill.SkillName; 
-	var cell2 = row.insertCell(1);
-	cell2.innerHTML = skill.Description; 
-	var cell3 = row.insertCell(2);
-	cell3.innerHTML = skill.Keywords.join(", "); 
-	var cell4 = row.insertCell(3);
-	cell4.innerHTML = skill.UserName; 
-	return row;
-}
+	async function loadSkills() {
+		const url = 'https://localhost:44325/api/skills';
+		const response = await fetch(url);
+		const skills = await response.json();
+		updateTable(skills);
+	}
 
-loadSkills();
+	async function getSkillsByKey(event) {
+		const key = event.target.value
+		console.log(key);
+		const url = `https://localhost:44325/api/skills/getbykey/${key}`;
+		const response = await fetch(url);
+		const skills = await response.json();
+		updateTable(skills);
+	}
+	async function updateTable(skills) {
+
+		skillTable.replaceChildren(...skills.map(renderSkill));
+	}
+
+	function renderSkill(skill) {
+		const row = document.createElement('tr');
+		var cell1 = row.insertCell(0);
+		cell1.innerHTML = skill.SkillName;
+		var cell2 = row.insertCell(1);
+		cell2.innerHTML = skill.Description;
+		var cell3 = row.insertCell(2);
+		cell3.innerHTML = skill.Keywords.join(", ");
+		var cell4 = row.insertCell(3);
+		cell4.innerHTML = skill.UserName;
+		return row;
+	}
+
+	loadSkills();
 </script>
