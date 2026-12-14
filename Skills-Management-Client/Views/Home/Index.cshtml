@@ -5,6 +5,7 @@
 <p>welcome!</p>
 <h4>Add a skill</h4>
 <form id="skill-form" class="mb-4">
+	<input type="hidden" id="usernameInput" readonly class="form-control mb-2" required/>
     <input id="skill-name" class="form-control mb-2" placeholder="Skill name" required />
     <textarea id="skill-description" class="form-control mb-2" placeholder="Description"></textarea>
     <input id="skill-keywords" class="form-control mb-2" placeholder="Keywords, comma separated (e.g. sql, database)" />
@@ -13,7 +14,10 @@
 </form>
 
 <label>
-    <input type="text" id="searchbox" onkeyup="getSkillsByKey(event)" placeholder="Keyword" />
+    <input type="text" list="keywords" id="searchbox" onkeyup="getSkillsByKey(event)" placeholder="Keyword" />
+	<datalist id="keywords">
+
+	</datalist>
 </label>
 <table class="table">
     <thead>
@@ -32,6 +36,7 @@
 
     const skillTable = document.querySelector('#skill-table');
     const searchbox = document.querySelector("#searchbox");
+    const keywordsList = document.querySelector("#keywords");
 
     searchbox.addEventListener("change", async (event) => {
         await getSkillsByKey(event)
@@ -44,9 +49,15 @@
         updateTable(skills);
     }
 
+async function loadKeywords() {
+	const url = 'https://localhost:44325/api/keywords';
+	const response = await fetch(url);
+	const keywords = await response.json();
+	updateKeywords(keywords);
+}
+
     async function getSkillsByKey(event) {
         const key = event.target.value
-        console.log(key);
         const url = `https://localhost:44325/api/skills/getbykey/${key}`;
         const response = await fetch(url);
         const skills = await response.json();
@@ -55,7 +66,18 @@
     async function updateTable(skills) {
 
         skillTable.replaceChildren(...skills.map(renderSkill));
-    }
+}
+
+async function updateKeywords(keywords) {
+	keywordsList.replaceChildren(...keywords.map(mapKeyword));
+}
+
+function mapKeyword(keyword) {
+	const option = document.createElement('option');
+	option.value = keyword.Key;
+	option.textContent = keyword.Key;
+	return option;
+}
 
     function renderSkill(skill) {
         const row = document.createElement('tr');
@@ -109,5 +131,12 @@
         }
     });
 
-    loadSkills();
+if (localStorage.getItem("username") !== null) {
+	document.querySelector("#usernameInput").value = localStorage.getItem("username");
+}
+else { 
+	document.querySelector("#usernameInput").value = null;
+}
+loadSkills();
+loadKeywords();
 </script>
