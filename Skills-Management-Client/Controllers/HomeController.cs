@@ -7,6 +7,10 @@ namespace Skills_Management_Client.Controllers {
 		
 			return View();
 		}
+		public ActionResult MyProfile() {
+
+			return View();
+		}
 
 	}
 }

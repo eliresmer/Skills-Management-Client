@@ -1,108 +1,40 @@
-﻿@{
-	Layout = null;
-}
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>Register</title>
-	<style>
-		body {
-			font-family: Arial, sans-serif;
-			background: #f4f5f7;
-			display: flex;
-			justify-content: center;
-			padding-top: 80px;
-		}
-
-		.card {
-			background: #fff;
-			padding: 32px;
-			width: 320px;
-			border-radius: 8px;
-			box-shadow: 0 2px 8px rgba(0,0,0,.1);
-		}
-
-		h2 {
-			margin-top: 0;
-		}
-
-		label {
-			display: block;
-			margin: 12px 0 4px;
-			font-size: 14px;
-		}
-
-		input {
-			width: 100%;
-			padding: 8px;
-			box-sizing: border-box;
-		}
-
-		.hint {
-			display: block;
-			margin-top: 4px;
-			font-size: 12px;
-			font-style: italic;
-			color: #6b7280;
-		}
-
-		button {
-			width: 100%;
-			margin-top: 20px;
-			padding: 10px;
-			background: #2563eb;
-			color: #fff;
-			border: 0;
-			border-radius: 4px;
-			cursor: pointer;
-		}
-
-			button:disabled {
-				background: #93c5fd;
-				cursor: wait;
-			}
-
-		#msg {
-			margin-top: 14px;
-			font-size: 14px;
-			word-break: break-word;
-		}
-
-		.error {
-			color: #b91c1c;
-		}
-
-		.ok {
-			color: #15803d;
-		}
-
-		p.link {
-			text-align: center;
-			font-size: 14px;
-		}
-	</style>
 </head>
 <body>
-	<div class="card">
+	<form class="mb-4" style="display:grid">
 		<h2>Register</h2>
-		<label for="username">Username</label>
-		<input id="username" autocomplete="username">
+		<label for="username">
+			Username
+			<input id="username" autocomplete="username" class="form-control mb-2">
+		</label>
 
-		<label for="password">Password</label>
-		<input id="password" type="password" autocomplete="new-password">
+		<label for="password">
+			Password
+			<input id="password" type="password" autocomplete="new-password" class="form-control mb-2">
+		</label>
 		<small class="hint">Password must be at least 6 characters long.</small>
 
-		<label for="confirm">Confirm password</label>
-		<input id="confirm" type="password" autocomplete="new-password">
+		<label for="confirm">
+			Confirm password
+			<input id="confirm" type="password" autocomplete="new-password" class="form-control mb-2">
+		</label>
 
-		<button id="btn">Create account</button>
+		<button id="btn" type="button"  class="btn btn-primary" style="max-width:150px">Create account</button>
 		<div id="msg"></div>
 		<p class="link">Already have an account? <a href="@Url.Action("Login", "Account")">Login</a></p>
-	</div>
+	</form>
 
 	<script>
+		const params = new URLSearchParams(document.location.search);
+		const action = params.get("action");
+			if (action == "logout") {
+			    localStorage.clear();
+		}
 	const API = "https://localhost:44325";
     const LOGIN_URL = "@Url.Action("Login", "Account")";
 
@@ -142,7 +74,7 @@
                 show("Account created! Redirecting to login...", true);
                 setTimeout(function () { window.location.href = LOGIN_URL; }, 1200);
           } catch (e) {
-                show("Cannot reach the server.", false);
+                show(`Cannot reach the server: ${e.message}`, false);
           } finally {
                 btn.disabled = false;
                 btn.textContent = "Create account";

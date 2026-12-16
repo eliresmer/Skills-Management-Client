@@ -1,18 +1,6 @@
 ﻿@{
     ViewBag.Title = "Home Page";
 }
-
-<p>welcome!</p>
-<h4>Add a skill</h4>
-<form id="skill-form" class="mb-4">
-	<input type="hidden" id="usernameInput" readonly class="form-control mb-2" required/>
-    <input id="skill-name" class="form-control mb-2" placeholder="Skill name" required />
-    <textarea id="skill-description" class="form-control mb-2" placeholder="Description"></textarea>
-    <input id="skill-keywords" class="form-control mb-2" placeholder="Keywords, comma separated (e.g. sql, database)" />
-    <button type="submit" class="btn btn-primary">Add skill</button>
-    <span id="form-message" class="ms-2"></span>
-</form>
-
 <label>
     <input type="text" list="keywords" id="searchbox" onkeyup="getSkillsByKey(event)" placeholder="Keyword" />
 	<datalist id="keywords">
@@ -95,48 +83,7 @@ function mapKeyword(keyword) {
     const skillForm = document.querySelector('#skill-form');
     const formMessage = document.querySelector('#form-message');
 
-    skillForm.addEventListener('submit', async (event) => {
-        event.preventDefault(); // stop the browser reloading the page
-
-        //  build newSkill
-        const newSkill = {
-            SkillName: document.querySelector('#skill-name').value,
-            Description: document.querySelector('#skill-description').value,
-            Keywords: document.querySelector('#skill-keywords').value
-                .split(',')
-                .map(k => k.trim())
-                .filter(k => k !== '')
-        };
-
-        try {
-            //  POST to the API
-            const response = await fetch('https://localhost:44325/api/skills', {
-                method: 'POST',
-                headers: {
-                    'Content-Type': 'application/json'
-                },
-                body: JSON.stringify(newSkill)
-            });
-
-            //  Handle the response
-            if (response.ok) {
-                formMessage.textContent = 'Saved!';
-                skillForm.reset();
-                await loadSkills();
-            } else {
-                formMessage.textContent = 'Error: ' + response.status;
-            }
-        } catch (error) {
-            formMessage.textContent = 'Error: ' + error.message;
-        }
-    });
-
-if (localStorage.getItem("username") !== null) {
-	document.querySelector("#usernameInput").value = localStorage.getItem("username");
-}
-else { 
-	document.querySelector("#usernameInput").value = null;
-}
+    
 loadSkills();
 loadKeywords();
 </script>
